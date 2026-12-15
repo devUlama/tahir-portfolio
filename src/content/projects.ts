@@ -110,7 +110,7 @@ export const projects: Project[] = [
     slug: "eduvault",
     name: "EduVault",
     category: "Frontend prototype",
-    summary: "A searchable path through course materials, from choosing a department to reading a lecture PDF in the browser.",
+    summary: "A course library prototype that lets students browse by department and semester, then read a lecture PDF in the browser.",
     role: "Frontend developer",
     stack: ["JavaScript", "HTML", "CSS", "PDF.js"],
     color: "mint",

@@ -1,4 +1,4 @@
-# Working on Musa's portfolio
+# Working on Tahir Umar’s portfolio
 
 - Keep the Next.js App Router pages static. Use TypeScript, Tailwind CSS, Lucide and small Motion islands. Prefer server components.
 - Edit biography, work, contact and project copy in `src/content`. Check claims against the owner's brief, original code or a verified public profile. Keep unconfirmed links out of the UI.
