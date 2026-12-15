@@ -2,32 +2,41 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { LayoutGrid, List, Star } from "lucide-react";
-import { LazyMotion, domAnimation, useReducedMotion } from "motion/react";
-import * as m from "motion/react-m";
 import type { Project } from "@/content/projects";
 import { Stack } from "./actions";
 
-export function Projects({ items }: { items: Project[] }) {
+type Preview = Pick<Project, "name" | "slug" | "category" | "color" | "summary" | "stack" | "cover">;
+
+export function Projects({ items }: { items: Preview[] }) {
   const [compact, setCompact] = useState(false);
-  const reduced = useReducedMotion();
+  const gallery = useRef<HTMLDivElement>(null);
+
+  function changeLayout(toList: boolean) {
+    if (compact === toList) return;
+    setCompact(toList);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    void import("motion/mini").then(({ animate }) => {
+      if (gallery.current) {
+        animate(gallery.current, { opacity: [0.88, 1], transform: ["translateY(4px)", "translateY(0)"] }, { duration: 0.25 });
+      }
+    });
+  }
   return (
     <section id="projects" aria-labelledby="projects-title" className="section projects">
       <div className="section-heading flex items-center justify-between gap-3">
         <h2 id="projects-title">Selected projects<span className="accent">.</span></h2>
         <div className="layout-toggle flex" role="group" aria-label="Project layout">
-          <button aria-label="Grid view" aria-pressed={!compact} type="button" onClick={() => setCompact(false)}>
+          <button aria-label="Grid view" aria-pressed={!compact} type="button" onClick={() => changeLayout(false)}>
             <LayoutGrid size={18} aria-hidden />
           </button>
-          <button aria-label="List view" aria-pressed={compact} type="button" onClick={() => setCompact(true)}>
+          <button aria-label="List view" aria-pressed={compact} type="button" onClick={() => changeLayout(true)}>
             <List size={20} aria-hidden />
           </button>
         </div>
       </div>
-      <LazyMotion features={domAnimation} strict>
-        <m.div className={compact ? "project-list" : "project-grid"} key={String(compact)}
-          initial={false} animate={reduced ? {} : { opacity: [0.88, 1], y: [4, 0] }} transition={{ duration: 0.25 }}>
+        <div ref={gallery} className={compact ? "project-list" : "project-grid"}>
           {items.map((project, index) => (
             <article className={"project " + project.color} key={project.slug}>
               <div className="project-body">
@@ -41,12 +50,11 @@ export function Projects({ items }: { items: Project[] }) {
               </div>
               <div className="project-stage" aria-hidden>
                 <Image src={"/work/" + project.cover.file + ".webp"} alt="" width={1280} height={800}
-                  quality={88} sizes={compact ? "120px" : "(max-width: 740px) 85vw, 510px"} />
+                  quality={80} sizes={compact ? "120px" : "(max-width: 760px) 73vw, 510px"} />
               </div>
             </article>
           ))}
-        </m.div>
-      </LazyMotion>
+        </div>
     </section>
   );
 }

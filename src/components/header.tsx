@@ -39,14 +39,19 @@ export function Header() {
     if (path !== "/") return;
     const sections = [...links.map(([id]) => id), "contact"].map((id) => document.getElementById(id));
     function track() {
+      if (window.scrollY === 0) {
+        setSection("home");
+        return;
+      }
       const active = sections.filter((el) => el && el.getBoundingClientRect().top <= 155).at(-1);
       const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       setSection(atEnd ? "contact" : active?.id || "home");
     }
-    track();
+    const frame = requestAnimationFrame(track);
     window.addEventListener("scroll", track, { passive: true });
     window.addEventListener("resize", track);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", track);
       window.removeEventListener("resize", track);
     };
@@ -79,10 +84,10 @@ export function Header() {
   return (
     <header ref={header} className="site-header">
       <div className="shell header-row flex items-center justify-between">
-        <Link href="/#home" aria-label={profile.name + " home"} onClick={close}><Signature /></Link>
+        <Link href="/#home" prefetch={false} aria-label={profile.name + " home"} onClick={close}><Signature /></Link>
         <nav aria-label="Main" id="main-navigation" className={open ? "nav open" : "nav"}>
           {links.map(([id, label]) => (
-            <Link key={id} href={"/#" + id} aria-current={current === id ? "location" : undefined} onClick={close}>
+            <Link key={id} href={"/#" + id} prefetch={false} aria-current={current === id ? "location" : undefined} onClick={close}>
               {label}
             </Link>
           ))}

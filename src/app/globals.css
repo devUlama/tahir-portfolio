@@ -52,7 +52,7 @@ a, button { transition: color .18s, background-color .18s, border-color .18s, tr
 .skip { position: fixed; top: -8rem; left: 1rem; padding: .8rem 1.2rem; background: var(--card); z-index: 50; }
 .skip:focus { top: 1rem; }
 h1, h2, h3, .signature, .role { font-family: var(--font-serif); text-wrap: balance; }
-h1 { font-weight: 570; line-height: 1.05; letter-spacing: -.067em; }
+h1 { font-weight: 570; line-height: 1.05; letter-spacing: -.053em; }
 h2 { font-size: clamp(2.5rem, 3.8vw, 3.5rem); font-weight: 570; letter-spacing: -.057em; line-height: 1.13; }
 h3 { font-size: clamp(1.75rem, 2.4vw, 2.25rem); line-height: 1.17; letter-spacing: -.04em; font-weight: 580; }
 section, footer { scroll-margin-top: 1rem; }
@@ -99,7 +99,7 @@ section, footer { scroll-margin-top: 1rem; }
 }
 .location { color: var(--body); letter-spacing: .095em; }
 .location svg { color: var(--blue); }
-.hero h1 { font-size: clamp(4rem, 7.5vw, 6.75rem); margin: .9rem 0 .24rem -.05em; }
+.hero h1 { font-size: clamp(4rem, 7.5vw, 6.75rem); margin: .9rem 0 .24rem -.05em; text-wrap: nowrap; }
 .role { font-size: clamp(2.2rem, 3.8vw, 3.5rem); font-weight: 460; font-style: italic; letter-spacing: -.049em; line-height: 1.16; color: var(--blue); margin-left: -.025em; }
 .intro, .bio p, .history p, .contact-content p, .chapter p { color: var(--body); line-height: 1.66; }
 .intro { margin: 1.45rem 0 1.95rem; font-size: clamp(1.08rem, 1.36vw, 1.21rem); letter-spacing: -.013em; max-width: 27em; }
@@ -159,7 +159,7 @@ footer { background: var(--tint); }
   .nav a::after { display: none; }
   .contact-button { padding-inline: .86rem; min-height: 2.5rem; font-size: .88rem; }
   .hero { display: flex; flex-direction: column; align-items: stretch; gap: 2.65rem; padding-block: 3.6rem 3.75rem; }
-  .hero h1 { font-size: clamp(3.2rem, 13.25vw, 5.3rem); margin-top: .8rem; }
+  .hero h1 { font-size: clamp(3.2rem, 13.25vw, 5.3rem); margin-top: .8rem; text-wrap: balance; }
   .role { font-size: clamp(2.05rem, 7.7vw, 2.85rem); }
   .intro { font-size: 1.0625rem; margin-block: 1.15rem 1.5rem; }
   .hero-art { width: min(94%, 26rem); align-self: center; }
@@ -183,5 +183,5 @@ footer { background: var(--tint); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

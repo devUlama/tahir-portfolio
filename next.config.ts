@@ -4,7 +4,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   turbopack: { root: process.cwd() },
-  images: { qualities: [75, 88], minimumCacheTTL: 86400 },
+  images: { qualities: [75, 80, 88], minimumCacheTTL: 86400 },
   async headers() {
     return [{
       source: "/:path*",

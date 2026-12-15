@@ -36,11 +36,13 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-art">
-          <Image src="/workstation.webp" alt="" width={1350} height={900} quality={88}
-            sizes="(max-width: 740px) 85vw, (max-width: 1280px) 44vw, 570px" preload />
+          <Image src="/workstation.webp" alt="" width={1350} height={900} quality={80}
+            sizes="(max-width: 760px) min(83vw, 416px), (max-width: 1280px) 44vw, 570px"
+            loading="eager" fetchPriority="high" />
         </div>
       </section>
-      <Projects items={projects} />
+      <Projects items={projects.map(({ name, slug, category, color, summary, stack, cover }) =>
+        ({ name, slug, category, color, summary, stack, cover }))} />
       <About />
     </div>
   );
