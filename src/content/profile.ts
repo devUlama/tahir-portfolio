@@ -11,7 +11,7 @@ export const profile = {
   description: "Tahir Umar is a software engineer in Kano, Nigeria. Explore his Django and JavaScript projects, including a course materials system for Bayero University.",
   bio: [
     "I’m a final-year Computer Science undergraduate at Bayero University, Kano. I like working on both sides of a web application, from how the database represents a course to what a student sees on a phone.",
-    "I started with a browser-based library called EduVault. That led me to a harder question for my final-year project. How should a faculty manage shared courses, lecturer permissions, and access to teaching materials?",
+    "During industrial training I built EduVault, a browser-based library. My final-year project tackles a related question. How should a faculty manage shared courses, lecturer permissions, and access to teaching materials?",
     "I’d like to work on software used by real communities, pursue postgraduate study, and eventually start a technology company.",
   ],
   education: {

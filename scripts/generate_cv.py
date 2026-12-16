@@ -86,7 +86,7 @@ def generate() -> None:
     y = heading(y, "FoC-CCMMS", "Django, PostgreSQL")
     y = paragraph(
         y,
-        "Built a central course materials system for the Faculty of Computing at Bayero University, "
+        "Built a course materials prototype for the Faculty of Computing at Bayero University, "
         "Kano. Modelled course offerings shared across departments. Implemented role and "
         "ownership checks for editing materials and wrote automated tests for those permissions.",
     )

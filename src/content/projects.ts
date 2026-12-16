@@ -67,14 +67,14 @@ export const projects: Project[] = [
       {
         title: "Checking who can change a file",
         paragraphs: [
-          "I split the Django application into accounts, courses, materials, and dashboard responsibilities. Staff sign in with email and password. Lecturer invitations expire, and the student prototype uses a registration number for entry.",
+          "I organised the Django code around accounts, courses, materials, and administration. Staff sign in with email and password. Lecturer invitations expire, and the student prototype uses a registration number for entry.",
           "A lecturer’s role alone doesn’t grant edit access. The server checks the teaching assignment and file ownership. A co-lecturer can read a colleague’s upload, while edits and deletion stay with the uploader.",
           "PostgreSQL holds file metadata. The documents live in private storage, and Django checks access before serving a preview or download. PDF.js renders previews in the browser.",
         ],
         image: {
           file: "foc-reader",
           alt: "An in-browser lecture document with page navigation, zoom and download controls.",
-          caption: "Students can check a document before downloading it.",
+          caption: "Students can preview PDFs before downloading them.",
         },
       },
       {
@@ -119,7 +119,7 @@ export const projects: Project[] = [
     cover: {
       file: "eduvault",
       alt: "EduVault welcome page and entry point to the course library.",
-      caption: "The prototype starts with a single route into the library.",
+      caption: "To try the reader, choose Computer Science, then 300 Level. Set the semester to All and open Lecture 1 in ITC 3304.",
     },
     chapters: [
       {
@@ -145,7 +145,7 @@ export const projects: Project[] = [
         title: "Fitting a PDF on a small screen",
         paragraphs: [
           "I used PDF.js to draw each page onto a canvas. I calculated the display scale from the available width and used the device pixel ratio for the canvas resolution. The previous and next controls stay within the document’s page range.",
-          "The result is a static prototype with a working browsing and reading flow. It helped me separate the problem of finding a document from the problem of controlling who can publish it. I tackled the latter in FoC-CCMMS.",
+          "The static prototype includes sample PDFs for selected courses. It helped me separate the problem of finding a document from the problem of controlling who can publish it. I tackled the latter in FoC-CCMMS.",
         ],
       },
     ],
@@ -176,14 +176,14 @@ export const projects: Project[] = [
       {
         title: "Letting the content set the breakpoints",
         paragraphs: [
-          "The navigation expands at 35em. I waited until 62em to place the category descriptions side by side with Flexbox, because the text needs more room than the short menu labels.",
+          "The navigation expands at 35em. The category cards wrap as space allows. At 62em, I use Flexbox to keep all three on one row.",
           "I used clamp() to let type scale smoothly between limits. That gave me a way to tune the reading experience between breakpoints without adding another full layout.",
         ],
       },
       {
         title: "What the exercise taught me",
         paragraphs: [
-          "The finished page demonstrates responsive layout and navigation. The shop links are placeholders and there is no checkout.",
+          "The finished page demonstrates responsive layout and navigation. The menu opens and closes, but its links are placeholders and there is no checkout.",
           "My main takeaway was to test the widths between familiar devices. The menu and the body copy start to feel cramped at different points, so I now check them independently.",
         ],
       },
