@@ -14,7 +14,7 @@ Accessibility, best practices and SEO scored 100 in all release runs. The releas
 
 Host CPU benchmark scores were higher during the release runs, so the code changes alone cannot explain the full timing difference. The mobile median remains below 95. Profile startup scripting and hero paint again on the Vercel preview.
 
-The production build generated all nine static pages. The 56 layout checks found no overflow or missing fragment targets. The 320 px view retained both actions and the illustration. All five external links returned HTTP 200.
+All 21 browser tests and four content and asset tests passed. TypeScript and ESLint passed. The production dependency audit reported zero known vulnerabilities. The production build generated all nine static pages. The 56 layout checks found no overflow or missing fragment targets. The 320 px view retained both actions and the illustration. All five external links returned HTTP 200.
 
 The site and one-page CV use Tahir Umar, @devUlama and tahirumardec2@gmail.com. The email is owner-confirmed. Delivery was not tested. The Level 300 result of 4.93/5.00 is owner-supplied and has not been checked against a transcript. Project descriptions distinguish prototype features, sample data and placeholder destinations. No LinkedIn URL was supplied.
 
