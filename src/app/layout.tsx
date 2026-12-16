@@ -8,14 +8,14 @@ import { siteUrl, socialImage } from "@/lib/site";
 
 const title = `${profile.name} — ${profile.role}`;
 const sans = localFont({
-  src: "../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+  src: "./fonts/portfolio-sans-normal.woff2",
   variable: "--body-type",
   weight: "100 1000",
 });
 const serif = localFont({
   src: [
-    { path: "../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2", weight: "200 900" },
-    { path: "../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-italic.woff2", weight: "200 900", style: "italic" },
+    { path: "./fonts/portfolio-serif-normal.woff2", weight: "200 900" },
+    { path: "./fonts/portfolio-serif-italic.woff2", weight: "460", style: "italic" },
   ],
   variable: "--display-type",
   adjustFontFallback: "Times New Roman",

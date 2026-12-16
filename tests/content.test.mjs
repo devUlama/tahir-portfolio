@@ -42,3 +42,16 @@ test("public identity, contact and resource links are consistent", () => {
   assert.ok(statSync("public/social.png").size > 1000);
   assert.ok(statSync("public/workstation.webp").size < 500_000);
 });
+
+test("the mobile artwork and local typefaces stay within the release budgets", () => {
+  const art = readFileSync("public/art/workstation-640.avif");
+  assert.equal(art.toString("ascii", 4, 12), "ftypavif");
+  assert.ok(art.length < 55_000);
+  const faces = ["sans-normal", "serif-normal", "serif-italic"];
+  const bytes = faces.reduce((total, face) => {
+    const font = readFileSync(`src/app/fonts/portfolio-${face}.woff2`);
+    assert.equal(font.toString("ascii", 0, 4), "wOF2");
+    return total + font.length;
+  }, 0);
+  assert.ok(bytes < 100_000);
+});

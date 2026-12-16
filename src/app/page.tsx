@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { Suspense } from "react";
+import { Workstation } from "@/components/workstation";
 import { MapPin } from "lucide-react";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
@@ -35,15 +36,13 @@ export default function Home() {
             <CvLink />
           </div>
         </div>
-        <div className="hero-art">
-          <Image src="/workstation.webp" alt="" width={1350} height={900} quality={80}
-            sizes="(max-width: 760px) min(83vw, 416px), (max-width: 1280px) 44vw, 570px"
-            loading="eager" fetchPriority="high" />
-        </div>
+        <Workstation />
       </section>
-      <Projects items={projects.map(({ name, slug, category, color, summary, stack, cover }) =>
+      <Suspense fallback={null}>
+        <Projects items={projects.map(({ name, slug, category, color, summary, stack, cover }) =>
         ({ name, slug, category, color, summary, stack, cover }))} />
-      <About />
+        <About />
+      </Suspense>
     </div>
   );
 }

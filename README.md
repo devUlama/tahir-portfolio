@@ -50,6 +50,8 @@ Next.js App Router renders the home page and all project routes at build time. T
 
 Source Serif 4 and DM Sans are served locally through Next’s font loader. An ink drawing and editorial type link the homepage to the social card. The dark palette uses the same layout and type scale. Genuine product captures stay in their original colour schemes in both modes.
 
+The optimized assets are checked in. After replacing the original illustration, run `node scripts/prepare-art.mjs` and regenerate the sharing card. The hero uses responsive AVIF files with a WebP fallback. After changing font packages or expanding character coverage, run `python scripts/prepare_fonts.py` with FontTools and Brotli installed. The italic face is fixed at the role’s existing weight of 460. The generated font names are distinct and their licenses are in `public/fonts`.
+
 See [research and asset provenance](docs/research.md), [illustration prompt](docs/illustration.md), [implementation roadmap](ROADMAP.md) and [validation notes](docs/validation.md).
 
 ## Release to GitHub and Vercel

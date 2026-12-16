@@ -1,5 +1,25 @@
 # Release validation
 
+## 16 December 2026 · Mobile refinement
+
+Lighthouse 12.8.2 ran serially against local production builds in headless Chrome. The original single mobile score was 76. Repeating the baseline gave 62, 71 and 71. The release scored 79, 93 and 79. Each mobile row below uses the median of three runs for each metric.
+
+| Build | Performance | FCP | LCP | Blocking time | Layout shift | Transfer |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mobile baseline | 71 | 1.1 s | 4.0 s | 680 ms | 0.004 | 437 KiB |
+| Mobile release | 79 | 1.0 s | 3.5 s | 460 ms | 0 | 369 KiB |
+| Desktop release (one run) | 100 | 0.3 s | 0.8 s | 40 ms | 0 | 381 KiB |
+
+Accessibility, best practices and SEO scored 100 in all release runs. The release transferred 68 KiB less (16%). The 640 px illustration fell from 76,084 to 47,954 bytes with responsive AVIF and a WebP fallback. Local font subsets reduced the three font files from 139,272 to 96,812 bytes. A Suspense boundary separates the hero from subsequent hydration. An inline CSS trial increased blocking time and was reverted.
+
+Host CPU benchmark scores were higher during the release runs, so the code changes alone cannot explain the full timing difference. The mobile median remains below 95. Profile startup scripting and hero paint again on the Vercel preview.
+
+The production build generated all nine static pages. The 56 layout checks found no overflow or missing fragment targets. The 320 px view retained both actions and the illustration. All five external links returned HTTP 200.
+
+The site and one-page CV use Tahir Umar, @devUlama and tahirumardec2@gmail.com. The email is owner-confirmed. Delivery was not tested. The Level 300 result of 4.93/5.00 is owner-supplied and has not been checked against a transcript. Project descriptions distinguish prototype features, sample data and placeholder destinations. No LinkedIn URL was supplied.
+
+## Historical baseline · 15 December 2026
+
 Tested 15 December 2026 on Windows, Node.js 22.22.2, Next.js 16.5.1 and Chrome 158. The checks targeted a local production server. No external hosting account or remote repository was changed.
 
 ## Build and functionality
@@ -21,7 +41,7 @@ The layout sweep used 320, 360, 375, 390, 430, 600, 760, 761, 768, 820, 900, 102
 
 ## Homepage Lighthouse results
 
-The following are the final local lab measurements from Lighthouse 12.8.2 in headless Chrome with the default simulated mobile configuration and the desktop preset, run separately. The mobile preset used 4× CPU slowdown. Scores can vary with the host and network.
+These 15 December measurements used Lighthouse 12.8.2 in headless Chrome with the default simulated mobile configuration and the desktop preset, run separately. The mobile preset used 4× CPU slowdown.
 
 | Profile | Performance | Accessibility | Best practices | SEO |
 | --- | ---: | ---: | ---: | ---: |
